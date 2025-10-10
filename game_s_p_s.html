@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-image: linear-gradient(to right , yellow,rgb(34, 255, 0),rgb(0, 174, 255), rgba(231, 245, 74, 0.845));
+        }
+        .one{
+            display: flex;
+            justify-content: center ;
+            font-size: 1.5cm;
+            font-weight: bold;
+        }
+        .choice {
+            display: flex;
+            justify-content: center;
+            gap: 30px; 
+         }
+
+        .choice > div {
+             display: flex;
+             flex-direction: column;
+             align-items: center; 
+        }
+        .word{
+            margin-top: 5px;
+            height: 1cm;
+            width: 5cm;
+            border-radius: 15px ;
+            background-image: linear-gradient(to right,rgba(243, 80, 210, 0.884),rgb(188, 121, 247));
+            font-size: 25px;
+            font-weight: 300px;
+        }
+        #result{
+             display: flex;
+             flex-direction: column;
+             align-items: center; 
+             padding-top: 1cm;
+             font-size: 1cm; 
+             font-weight: bold;
+             text-align: center;
+             
+        }
+    </style>
+
+</head>
+<body>
+   
+    <h1 class="one">Rock paper scisser</h1>
+   <div class="container">
+     <h3 style="font-size: 1cm; font-weight: bold;"> <center>Your Choices:</center></h3>
+     <div class="choice">
+
+        <div class="r">
+         <div style=" width: 5cm;height: 7cm; border-radius: 25px; background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGqf3Cj1vKpQ8kH-Io2rPOqgqpgHSdTUDtsw&s);"></div>
+         <button onclick="play('rock')" class="word">Rock🪨</button>
+        </div>
+
+        <div class="p">
+         <div style=" width: 5cm;height: 7cm; border-radius: 25px;background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTciqLk8pxhsQu9Bnc3Mo4CEKnuQrdmP4uV-w&s);"></div>
+         <button onclick="play('paper')" class="word">Paper 📃</button>
+        </div>
+
+        <div class="s">
+         <div style=" width: 5cm;height: 7cm; border-radius: 25px;background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ80nbqr5F3YTHF80oufDGCTm7LjS31ogTrdg&s);"></div>   
+         <button onclick="play('scisser')" class="word">scisser ✂️</button>
+        </div>
+     </div>
+
+       <div id="result"><center>result :</center></div>
+    </div>
+
+    <script>
+        function play(your)
+        {
+            const choice=['rock','paper','scisser'];
+            let computer=choice[Math.floor(Math.random()*3)];
+            let result='';
+            if(your==computer)
+        {
+            result=`Draw 😑 computer:${computer}`;
+        }
+        else if((your==='rock'&& computer==='scisser')||(your==='paper'&&computer==='rock')||(your==='scisser'&&computer==='paper'))
+        {
+            result=`your are win 🎉 computer: ${computer}`;
+        }
+        else{
+            result=`Computer win 🤭  computer:${computer}`;
+        }
+        document.getElementById("result").innerHTML=result;
+
+        }
+    </script>
+</body>
+</html>
