@@ -1,7 +1,7 @@
 //primitive
-let a=6;
-let b=a;
-    a=4;
+let an=6;
+let b=an;
+    an=4;
     console.log(b);//  o/p 6 unchanged because pass by value
 //----------------------------------------------------------------------------------------
 
@@ -104,14 +104,14 @@ let sum1=filterEven.reduce((product,current)=>
     return product+current;
 }, 0)
 console.log(sum1);
-
+ 
 // above same code in reduce no.of line code
-/*  let a=[1,2,3,4,5,6];
+  let a=[1,2,3,4,5,6];
     let ans=a.map((n)=>n*3)
         .filter((sum,cur)=>{
          return sum+cur;
          }, 0)
-         console.log(ans);  */  
+         console.log(ans); 
 //----------------------------------------------------------------------------------------
 
 //Destructuring
@@ -179,3 +179,30 @@ fetch('https://jsonplaceholder.typicode.com/posts')
 let myName='vishnu';
 let age=21
 console.log(`i am ${myName} and my age is ${age}`);
+//----------------------------------------------------------------------------------------
+
+//stack (LIFO)
+const Mul=(ab,cd)=>{
+    return ab*cd;
+}
+const sqr=(n)=>{
+    const s=Mul(n,n);
+    return s;
+}
+const Print=(n)=>{
+    const p=sqr(n);
+    console.log(p);
+}
+Print(4);
+
+
+//----------------------------------------------------------------------------------------
+
+//micro task macro task
+console.log('first micro');
+Promise.resolve().then(console.log("promise is micro task"));
+setTimeout(()=>
+{
+    console.log("setTimeouts is macro task");
+}, 2000);
+ console.log("last console is micro task"); 
